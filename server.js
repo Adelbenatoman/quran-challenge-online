@@ -7,9 +7,9 @@ const crypto = require('crypto');
 const { makeQuestions, DCATS, DIFF } = require('./engine');
 
 const PORT = process.env.PORT || 8317;
-const VERSION = 'v6';
-const INTRO_MS = parseInt(process.env.INTRO_MS) || 2200;               // شاشة «دور فلان» قبل كل سؤال
-const REVEAL_MS = parseInt(process.env.REVEAL_MS) || 4500;                    // مدة عرض الإجابة قبل الانتقال التلقائي
+const VERSION = 'v7';
+const INTRO_MS = parseInt(process.env.INTRO_MS) || 1300;               // شاشة «دور فلان» قبل كل سؤال
+const REVEAL_MS = parseInt(process.env.REVEAL_MS) || 3000;                    // مدة عرض الإجابة قبل الانتقال التلقائي
 const ROOM_IDLE_MS = 2 * 60 * 60 * 1000;   // تنتهي الغرفة بعد ساعتين بلا نشاط
 const MAX_ROOMS = 200;
 const JOIN_FAIL_LIMIT = 8, JOIN_FAIL_WINDOW_MS = 10 * 60 * 1000;
