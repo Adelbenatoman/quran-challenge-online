@@ -9,23 +9,23 @@
 body {
   font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   background: linear-gradient(160deg, #1a1207 0%, #2b1d08 50%, #1a1207 100%);
-  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 16px;
+  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 10px;
 }
-.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 22px; }
+.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 14px; }
 .card.wide { max-width: 640px; }
 h1 { font-size: 1.35rem; color: #e9b949; text-align: center; margin-bottom: 6px; }
 h2 { font-size: .95rem; color: #e9b949; margin: 18px 0 8px; }
-.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 18px; }
+.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 10px; }
 label { display: block; font-size: .85rem; color: #cbb37a; margin: 12px 0 4px; }
 input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(212,160,32,.4); background: rgba(0,0,0,.35); color: #f5ead2; font-size: 1.05rem; font-family: inherit; text-align: center; }
-button { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
 button:disabled { opacity: .4; }
 button.link { width: auto; display: inline-block; background: none; color: #e9b949; padding: 4px 10px; margin: 6px 2px 0; font-size: .85rem; font-weight: 400; text-decoration: underline; }
 .linkish { color: #e9b949; font-size: .8rem; direction: ltr; display: inline-block; }
 .code-big { font-size: 3rem; font-weight: 700; letter-spacing: .35em; text-align: center; color: #e9b949; background: rgba(0,0,0,.4); border: 2px dashed rgba(212,160,32,.55); border-radius: 16px; padding: 14px 10px 14px 24px; margin: 12px 0; }
 .pill { display: inline-block; background: rgba(233,185,73,.15); border: 1px solid rgba(212,160,32,.4); color: #f0d493; border-radius: 999px; padding: 4px 14px; font-size: .85rem; margin: 3px; }
-.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 18px; margin: 14px 0; font-family: 'Amiri Quran', serif; font-size: 1.35rem; line-height: 2.1; text-align: center; }
-.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 13px; margin: 8px 0; font-family: 'Amiri Quran', serif; font-size: 1.15rem; line-height: 1.9; cursor: pointer; }
+.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 12px; margin: 10px 0; font-family: 'Amiri Quran', serif; font-size: 1.25rem; line-height: 1.9; text-align: center; }
+.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 11px; margin: 6px 0; font-family: 'Amiri Quran', serif; font-size: 1.12rem; line-height: 1.8; cursor: pointer; }
 .opt.static { cursor: default; margin-top: 0; }
 .opt:hover:not(:disabled):not(.static) { background: rgba(233,185,73,.18); }
 .opt.correct { background: rgba(46,160,67,.35); border-color: #2ea043; }
@@ -61,12 +61,20 @@ th { color: #e9b949; }
 
 button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; }
 button.plain { background: #20241f; border: 1px solid rgba(212,160,32,.4); color: #e9d9a6; }
+
+.turnline { text-align: center; font-size: 1.1rem; font-weight: 700; color: #e9b949; margin-top: 10px; }
+.tlabel { text-align: center; color: #f0d493; font-size: .85rem; margin-top: 10px; }
+.tbar { height: 10px; background: rgba(0,0,0,.4); border: 1px solid rgba(212,160,32,.35); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.tfill { height: 100%; width: 0%; background: linear-gradient(90deg,#e9b949,#c98f1b); }
+.tfill.hot { background: linear-gradient(90deg,#ff8a5c,#c92a2a); }
+.pill.act { border-color: #e9b949; border-width: 2px; background: rgba(233,185,73,.25); color: #ffe9a8; }
+.pill.ok { border-color: #2ea043; }
 </style>
 </head>
 <body>
 <div class="card wide">
-  <h1>⚔️ التحدي القرآني</h1>
-  <p class="sub">شاشة الأستاذ — نفس تحديات تطبيقك، الآن بين الهواتف (نسخة تجريبية على الإنترنت)</p>
+  <h1 id="apptitle">⚔️ التحدي القرآني</h1>
+  <p class="sub" id="appsub">شاشة الأستاذ — نفس تحديات تطبيقك، الآن بين الهواتف (نسخة تجريبية على الإنترنت)</p>
 
   <div id="setup">
     <h2>التصنيفات</h2>
@@ -126,11 +134,17 @@ button.plain { background: #20241f; border: 1px solid rgba(212,160,32,.4); color
 
   <div id="game" class="hidden">
     <p class="progress" id="qprog"></p>
+    <p class="turnline" id="turnline"></p>
+    <div id="timebox">
+      <div class="tlabel" id="tlabel"></div>
+      <div class="tbar"><div class="tfill" id="tfill"></div></div>
+    </div>
     <p class="catlabel" id="qcat"></p>
     <p class="qprompt" id="qprompt"></p>
     <div class="qbox" id="qtext"></div>
     <div id="qopts"></div>
     <div id="tally" class="status-line"></div>
+    <div id="livePlayers" class="status-line"></div>
     <div id="revealBox" class="hidden">
       <div class="qbox" id="correctBox" style="border-color:#2ea043"></div>
       <p class="muted" id="infoLine"></p>
@@ -221,6 +235,26 @@ $('createBtn').onclick = async () => {
 
 const shotMode = qs.get('shot');
 let es = null;
+let clockOff = 0, tickT = null;
+function anchorClock(s) { if (s && s.now) clockOff = s.now - Date.now(); if (!tickT) tickT = setInterval(tickClock, 250); }
+function fmtDur(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function paintClock(elapsed) {
+  const total = state && state.timerSec ? state.timerSec * 1000 : 0;
+  if (total > 0) {
+    const pct = Math.min(100, elapsed / total * 100);
+    $('tlabel').textContent = 'مضى ' + fmtDur(elapsed) + ' من ' + fmtDur(total);
+    $('tfill').style.width = pct + '%';
+    $('tfill').classList.toggle('hot', pct > 80);
+  } else {
+    $('tlabel').textContent = 'مضى ' + fmtDur(elapsed);
+    $('tfill').style.width = Math.min(100, elapsed / 60000 * 100) + '%';
+    $('tfill').classList.remove('hot');
+  }
+}
+function tickClock() {
+  if (!state || !state.qStartAt || state.status !== 'question') return;
+  paintClock(Date.now() + clockOff - state.qStartAt);
+}
 function connect() {
   if (shotMode) { fetch(`/api/state?code=${code}&token=${token}`).then(r => r.json()).then(s => { state = s; render(); }); return; }
   if (es) { es.close(); es = null; }
@@ -246,6 +280,9 @@ function renderQuestion() {
 
 function render() {
   $('conn').textContent = 'متصل';
+  const inPlay = state.status === 'question' || state.status === 'reveal';
+  $('apptitle').style.display = inPlay ? 'none' : '';
+  $('appsub').style.display = inPlay ? 'none' : '';
   if (state.status === 'lobby') {
     show('lobby');
     $('codeBox').textContent = state.code;
@@ -256,9 +293,14 @@ function render() {
   } else if (state.status === 'question' || state.status === 'reveal') {
     show('game');
     renderQuestion();
-    const answered = state.players.filter(p => p.answered).length;
-    $('tally').textContent = state.status === 'question' ? `أجاب ${answered} من ${state.players.length}` : '';
+    anchorClock(state);
+    $('timebox').style.display = '';
+    if (state.status === 'reveal' && state.qStartAt && state.now) paintClock(state.now - state.qStartAt);
+    $('turnline').textContent = state.turnName ? 'الدور: ' + state.turnName : '';
     const rev = state.status === 'reveal';
+    $('tally').textContent = !rev ? (state.players.find(p => p.isTurn && p.answered) ? '✓ أجاب ' + state.turnName : 'ينتظر إجابة ' + (state.turnName || '')) : '';
+    $('livePlayers').innerHTML = !rev ? state.players.map(p =>
+      `<span class="pill ${p.isTurn ? 'act' : ''} ${p.answered ? 'ok' : ''}">${esc(p.name)}${p.answered ? ' ✓' : ''} (${p.score})</span>`).join('') : '';
     $('revealBox').classList.toggle('hidden', !rev);
     $('revealBtn').classList.toggle('hidden', rev);
     $('nextBtn').classList.toggle('hidden', !rev);
@@ -274,8 +316,9 @@ function render() {
           `<div class="opt static ${i === q.correctIndex ? 'correct' : ''}">${esc(o)}</div>`).join('');
       }
       $('infoLine').textContent = q.info || '';
-      $('perPlayer').innerHTML = state.players.map(p =>
-        `<span class="pill" style="border-color:${p.lastCorrect ? '#2ea043' : '#c92a2a'}">${p.lastCorrect ? '✓' : '✗'} ${esc(p.name)} (${p.score})${p.lastGain ? ' +' + p.lastGain : ''}</span>`).join('');
+      $('perPlayer').innerHTML = state.players.map(p => !p.answered
+        ? `<span class="pill">${esc(p.name)} (${p.score})</span>`
+        : `<span class="pill" style="border-color:${p.lastCorrect ? '#2ea043' : '#c92a2a'}">${p.lastCorrect ? '✓' : '✗'} ${esc(p.name)} (${p.score})${p.lastGain ? ' +' + p.lastGain : ''}</span>`).join('');
     }
   } else if (state.status === 'done') {
     show('done');

@@ -9,23 +9,23 @@
 body {
   font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   background: linear-gradient(160deg, #1a1207 0%, #2b1d08 50%, #1a1207 100%);
-  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 16px;
+  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 10px;
 }
-.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 22px; }
+.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 14px; }
 .card.wide { max-width: 640px; }
 h1 { font-size: 1.35rem; color: #e9b949; text-align: center; margin-bottom: 6px; }
 h2 { font-size: .95rem; color: #e9b949; margin: 18px 0 8px; }
-.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 18px; }
+.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 10px; }
 label { display: block; font-size: .85rem; color: #cbb37a; margin: 12px 0 4px; }
 input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(212,160,32,.4); background: rgba(0,0,0,.35); color: #f5ead2; font-size: 1.05rem; font-family: inherit; text-align: center; }
-button { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
 button:disabled { opacity: .4; }
 button.link { width: auto; display: inline-block; background: none; color: #e9b949; padding: 4px 10px; margin: 6px 2px 0; font-size: .85rem; font-weight: 400; text-decoration: underline; }
 .linkish { color: #e9b949; font-size: .8rem; direction: ltr; display: inline-block; }
 .code-big { font-size: 3rem; font-weight: 700; letter-spacing: .35em; text-align: center; color: #e9b949; background: rgba(0,0,0,.4); border: 2px dashed rgba(212,160,32,.55); border-radius: 16px; padding: 14px 10px 14px 24px; margin: 12px 0; }
 .pill { display: inline-block; background: rgba(233,185,73,.15); border: 1px solid rgba(212,160,32,.4); color: #f0d493; border-radius: 999px; padding: 4px 14px; font-size: .85rem; margin: 3px; }
-.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 18px; margin: 14px 0; font-family: 'Amiri Quran', serif; font-size: 1.35rem; line-height: 2.1; text-align: center; }
-.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 13px; margin: 8px 0; font-family: 'Amiri Quran', serif; font-size: 1.15rem; line-height: 1.9; cursor: pointer; }
+.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 12px; margin: 10px 0; font-family: 'Amiri Quran', serif; font-size: 1.25rem; line-height: 1.9; text-align: center; }
+.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 11px; margin: 6px 0; font-family: 'Amiri Quran', serif; font-size: 1.12rem; line-height: 1.8; cursor: pointer; }
 .opt.static { cursor: default; margin-top: 0; }
 .opt:hover:not(:disabled):not(.static) { background: rgba(233,185,73,.18); }
 .opt.correct { background: rgba(46,160,67,.35); border-color: #2ea043; }
@@ -60,12 +60,19 @@ th { color: #e9b949; }
 #qwords { text-align: center; margin: 14px 0; background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 14px; }
 
 button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; }
+
+.turnline { text-align: center; font-size: 1.05rem; font-weight: 700; color: #f0d493; margin-top: 10px; }
+.turnline.mine { color: #241a05; background: linear-gradient(135deg,#e9b949,#c98f1b); border-radius: 12px; padding: 8px; }
+.tlabel { text-align: center; color: #f0d493; font-size: .85rem; margin-top: 10px; }
+.tbar { height: 10px; background: rgba(0,0,0,.4); border: 1px solid rgba(212,160,32,.35); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.tfill { height: 100%; width: 0%; background: linear-gradient(90deg,#e9b949,#c98f1b); }
+.tfill.hot { background: linear-gradient(90deg,#ff8a5c,#c92a2a); }
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>⚔️ التحدي القرآني</h1>
-  <p class="sub">شاشة الطالب (نسخة تجريبية على الإنترنت)</p>
+  <h1 id="apptitle">⚔️ التحدي القرآني</h1>
+  <p class="sub" id="appsub">شاشة الطالب (نسخة تجريبية على الإنترنت)</p>
 
   <div id="join">
     <label>كود الغرفة (٤ أرقام)</label>
@@ -74,7 +81,7 @@ button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; 
     <input id="name" maxlength="20" placeholder="مثال: أمين">
     <p id="jerr" class="status-line hidden" style="color:#ff8a8a"></p>
     <button id="joinBtn">دخول</button>
-    <p class="muted">لا حساب ولا بريد — الاسم يظهر للأستاذ فقط أثناء التحدي</p>
+    <p class="muted">لا حساب ولا بريد — الاسم يظهر للمشاركين أثناء التحدي</p>
   </div>
 
   <div id="wait" class="hidden">
@@ -85,6 +92,11 @@ button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; 
 
   <div id="play" class="hidden">
     <p class="progress" id="qprog"></p>
+    <p class="turnline" id="turnline"></p>
+    <div id="timebox">
+      <div class="tlabel" id="tlabel"></div>
+      <div class="tbar"><div class="tfill" id="tfill"></div></div>
+    </div>
     <p class="catlabel" id="qcat"></p>
     <p class="qprompt" id="qprompt"></p>
     <div class="qbox" id="qtext"></div>
@@ -112,6 +124,26 @@ button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; 
 const $ = id => document.getElementById(id);
 const shotMode = new URLSearchParams(location.search).get('shot');
 let code, token, state = null, busy = false;
+let clockOff = 0, tickT = null;
+function anchorClock(s) { if (s && s.now) clockOff = s.now - Date.now(); if (!tickT) tickT = setInterval(tickClock, 250); }
+function fmtDur(ms) { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function paintClock(elapsed) {
+  const total = state && state.timerSec ? state.timerSec * 1000 : 0;
+  if (total > 0) {
+    const pct = Math.min(100, elapsed / total * 100);
+    $('tlabel').textContent = 'مضى ' + fmtDur(elapsed) + ' من ' + fmtDur(total);
+    $('tfill').style.width = pct + '%';
+    $('tfill').classList.toggle('hot', pct > 80);
+  } else {
+    $('tlabel').textContent = 'مضى ' + fmtDur(elapsed);
+    $('tfill').style.width = Math.min(100, elapsed / 60000 * 100) + '%';
+    $('tfill').classList.remove('hot');
+  }
+}
+function tickClock() {
+  if (!state || !state.qStartAt || state.status !== 'question') return;
+  paintClock(Date.now() + clockOff - state.qStartAt);
+}
 const show = id => { for (const s of ['join','wait','play','feedback','done']) $(s).classList.toggle('hidden', s !== id); };
 const api = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json());
 const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -170,23 +202,28 @@ async function answer(payload) {
   render();
 }
 
-function renderMcq(q) {
+function renderMcq(q, myTurn) {
   $('qtext').textContent = q.text || '';
   $('qtext').style.display = q.text ? '' : 'none';
-  $('qwords').innerHTML = '';
-  const done = state.me && state.me.answered;
+  $('qwords').innerHTML = ''; $('qwords').style.display = 'none';
+  const done = (state.me && state.me.answered) || !myTurn;
   $('qopts').innerHTML = '';
   (q.options || []).forEach((o, i) => {
     const b = document.createElement('button');
     b.className = 'opt'; b.textContent = o; b.disabled = done;
-    b.onclick = () => { b.classList.add('picked'); answer({ choice: i }); };
+    if (myTurn) b.onclick = () => { b.classList.add('picked'); answer({ choice: i }); };
     $('qopts').appendChild(b);
   });
 }
 
-function renderErr(q) {
+function renderErr(q, myTurn) {
   $('qtext').style.display = 'none';
   $('qopts').innerHTML = '';
+  $('qwords').style.display = '';
+  if (!myTurn) {
+    $('qwords').innerHTML = q.words.map(w => `<span class="wq">${esc(w)}</span>`).join(' ');
+    return;
+  }
   const step = state.me ? state.me.errStep : 'locate';
   if (step === 'fix' && state.errFixOptions) {
     // الخطوة الثانية: اختر التصحيح
@@ -211,6 +248,9 @@ function renderErr(q) {
 
 function render() {
   $('conn').textContent = 'متصل';
+  const inPlay = state.status === 'question' || state.status === 'reveal';
+  $('apptitle').style.display = inPlay ? 'none' : '';
+  $('appsub').style.display = inPlay ? 'none' : '';
   const me = state.me;
   $('leaveBtn').classList.toggle('hidden', !(state && ['lobby','question','reveal'].includes(state.status)));
   if (state.status === 'lobby') {
@@ -220,15 +260,21 @@ function render() {
   } else if (state.status === 'question') {
     show('play');
     const q = state.question;
+    const myTurn = !!(me && me.isTurn);
     $('qprog').textContent = `السؤال ${state.qIndex + 1} من ${state.total}`;
+    anchorClock(state);
+    $('timebox').style.display = '';
+    $('turnline').textContent = state.turnName ? (myTurn ? 'دورك أنت — أجب!' : 'الدور: ' + state.turnName) : '';
+    $('turnline').classList.toggle('mine', myTurn);
     $('qcat').textContent = q.catLabel || '';
     $('qprompt').textContent = q.prompt;
-    if (q.kind === 'err') renderErr(q); else renderMcq(q);
+    if (q.kind === 'err') renderErr(q, myTurn); else renderMcq(q, myTurn);
     const waiting = me && me.answered;
     $('waitOthers').classList.toggle('hidden', !waiting);
     if (waiting) $('waitOthers').textContent = 'سجّلنا إجابتك، انتظر الأستاذ…';
   } else if (state.status === 'reveal') {
     show('feedback');
+    anchorClock(state);
     const q = state.question;
     const answeredQ = me && me.answered === true;
     const iAmRight = me && me.lastCorrect === true;

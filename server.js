@@ -1,4 +1,4 @@
-// التحدي القرآني أونلاين — v3: نفس تحديات تطبيق عادل الأصلي (9 تصنيفات، النص القرآني الكامل).
+// التحدي القرآني أونلاين — v5: إجابة بالدور (مثل التلفون يدور بين اللاعبين) + شريط الوقت الماضي.
 // خادم node بلا اعتماديات. البنية والتحصينات مبنية على النموذج v2.
 const http = require('http');
 const fs = require('fs');
@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const { makeQuestions, DCATS, DIFF } = require('./engine');
 
 const PORT = process.env.PORT || 8317;
-const VERSION = 'v4';
+const VERSION = 'v5';
 const ROOM_IDLE_MS = 2 * 60 * 60 * 1000;   // تنتهي الغرفة بعد ساعتين بلا نشاط
 const MAX_ROOMS = 200;
 const JOIN_FAIL_LIMIT = 8, JOIN_FAIL_WINDOW_MS = 10 * 60 * 1000;
@@ -71,11 +71,19 @@ function stateFor(room, viewer) {
     answeredCount: q ? [...room.players.values()].filter(p => p.answers[room.qIndex] !== undefined).length : 0,
     question: (room.status === 'question' || room.status === 'reveal') && q ? questionView(room, revealed) : null,
     catNames: DCATS, diffNames: DIFF,
+    now: Date.now(),
   };
+  // الدور والوقت: يُرسلان أثناء السؤال وكشف الإجابة
+  if ((room.status === 'question' || room.status === 'reveal') && q) {
+    base.qStartAt = room.qStartAt;
+    const tp = room.turnId ? room.players.get(room.turnId) : null;
+    base.turnName = tp ? tp.name : null;
+  }
   if (viewer.role === 'teacher') {
     base.players = [...room.players.values()].map(p => ({
       name: p.name, score: p.score, ok: p.ok, n: p.n,
       answered: q ? p.answers[room.qIndex] !== undefined : false, lastCorrect: p.lastCorrect, lastGain: p.lastGain || 0,
+      isTurn: p.id === room.turnId,
     }));
     if (room.status === 'done') base.results = resultsTable(room);
   } else {
@@ -85,6 +93,7 @@ function stateFor(room, viewer) {
     base.me = {
       name: me.name, score: me.score, ok: me.ok, n: me.n,
       answered: myAns !== undefined, lastCorrect: me.lastCorrect, lastGain: me.lastGain || 0,
+      isTurn: me.id === room.turnId,
       // خطوة سؤال «اكتشاف الخطأ»: locate ثم fix
       errStep: q && q.kind === 'err' && room.status === 'question'
         ? (myAns !== undefined ? 'done' : (me.errPartial && me.errPartial.qIndex === room.qIndex ? 'fix' : 'locate')) : null,
@@ -116,10 +125,26 @@ function armQTimer(room) {
   }
 }
 
+// الإجابة بالدور: لكل سؤال لاعب واحد يجيب، والدور يدور بين الموجودين
+function pickTurn(room) {
+  room.turnOrder = room.turnOrder.filter(id => room.players.has(id));
+  if (!room.turnOrder.length) { room.turnId = null; return; }
+  room.turnPtr = room.turnPtr % room.turnOrder.length;
+  room.turnId = room.turnOrder[room.turnPtr];
+  room.turnPtr = (room.turnPtr + 1) % room.turnOrder.length;
+}
+function openQuestion(room) {
+  room.status = 'question';
+  room.qStartAt = Date.now();
+  pickTurn(room);
+  armQTimer(room);
+}
+
 function grade(room, player, payload) {
   const q = room.questions[room.qIndex];
   if (!q || room.status !== 'question') return { error: 'not_open' };
   if (player.answers[room.qIndex] !== undefined) return { error: 'already_answered' };
+  if (room.turnId && player.id !== room.turnId) return { error: 'not_your_turn' };
   let ok = false;
   if (q.kind === 'err') {
     // خطوتان: تحديد الكلمة ثم اختيار التصحيح (إلا في السهل: تحديد فقط)
@@ -210,6 +235,7 @@ const server = http.createServer(async (req, res) => {
         code, teacherToken: rid(), players: new Map(), listeners: new Set(),
         settings, questions: [], qIndex: 0, status: 'lobby',
         lastActivity: Date.now(), qStartAt: 0, qTimer: null,
+        turnOrder: [], turnPtr: 0, turnId: null,
       };
       rooms.set(code, room);
       return json({ code, teacherToken: room.teacherToken });
@@ -257,8 +283,9 @@ const server = http.createServer(async (req, res) => {
         const qs = makeQuestions(room.settings);
         if (!qs.length) return json({ error: 'no_questions' }, 422);
         for (const q of qs) if (q.kind === 'mcq') q.correctIndex = q.options.map(String).indexOf(String(q.answer));
-        room.questions = qs; room.qIndex = 0; room.status = 'question'; room.qStartAt = Date.now();
-        armQTimer(room); push(room);
+        room.questions = qs; room.qIndex = 0;
+        room.turnOrder = [...room.players.keys()]; room.turnPtr = 0; room.turnId = null;
+        openQuestion(room); push(room);
         return json({ ok: true, total: qs.length });
       }
       if (action === 'reveal') {
@@ -274,7 +301,7 @@ const server = http.createServer(async (req, res) => {
         if (room.status !== 'reveal') return json({ error: 'not_revealed' }, 409);
         room.qIndex++;
         if (room.qIndex >= room.questions.length) { room.status = 'done'; clearQTimer(room); }
-        else { room.status = 'question'; room.qStartAt = Date.now(); armQTimer(room); }
+        else openQuestion(room);
         push(room);
         return json({ ok: true, status: room.status });
       }
@@ -284,7 +311,22 @@ const server = http.createServer(async (req, res) => {
     if (action === 'leave') {
       const p = [...room.players.values()].find(p => p.token === b.token);
       if (!p) return json({ error: 'forbidden' }, 403);
-      room.players.delete(p.id); push(room);
+      const idx = room.turnOrder.indexOf(p.id);
+      const wasTurn = room.turnId === p.id;
+      room.players.delete(p.id);
+      if (idx >= 0) {
+        room.turnOrder.splice(idx, 1);
+        if (idx < room.turnPtr) room.turnPtr--;
+        // إن كان الخارج صاحب الدور، يمر الدور لمن بعده في نفس السؤال
+        if (wasTurn) {
+          room.turnId = null;
+          if (room.status === 'question' && room.players.size) {
+            room.turnPtr = room.turnOrder.length ? idx % room.turnOrder.length : 0;
+            pickTurn(room);
+          }
+        }
+      }
+      push(room);
       return json({ ok: true });
     }
 
@@ -294,6 +336,8 @@ const server = http.createServer(async (req, res) => {
       if (!p) return json({ error: 'forbidden' }, 403);
       const r = grade(room, p, b);
       if (r.error) return json({ error: r.error }, 409);
+      // بمجرّد أن يجيب صاحب الدور تُكشف الإجابة للجميع (والأستاذ يقدر يكشف يدويًا قبلها)
+      if (!r.step && room.status === 'question') { clearQTimer(room); room.status = 'reveal'; }
       push(room);
       return json(r);
     }
