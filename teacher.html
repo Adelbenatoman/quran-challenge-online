@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحدي القرآني - الأستاذ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  background: linear-gradient(160deg, #1a1207 0%, #2b1d08 50%, #1a1207 100%);
+  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 16px;
+}
+.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 22px; }
+.card.wide { max-width: 640px; }
+h1 { font-size: 1.35rem; color: #e9b949; text-align: center; margin-bottom: 6px; }
+h2 { font-size: .95rem; color: #e9b949; margin: 18px 0 8px; }
+.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 18px; }
+label { display: block; font-size: .85rem; color: #cbb37a; margin: 12px 0 4px; }
+input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(212,160,32,.4); background: rgba(0,0,0,.35); color: #f5ead2; font-size: 1.05rem; font-family: inherit; text-align: center; }
+button { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .4; }
+button.link { width: auto; display: inline-block; background: none; color: #e9b949; padding: 4px 10px; margin: 6px 2px 0; font-size: .85rem; font-weight: 400; text-decoration: underline; }
+.linkish { color: #e9b949; font-size: .8rem; direction: ltr; display: inline-block; }
+.code-big { font-size: 3rem; font-weight: 700; letter-spacing: .35em; text-align: center; color: #e9b949; background: rgba(0,0,0,.4); border: 2px dashed rgba(212,160,32,.55); border-radius: 16px; padding: 14px 10px 14px 24px; margin: 12px 0; }
+.pill { display: inline-block; background: rgba(233,185,73,.15); border: 1px solid rgba(212,160,32,.4); color: #f0d493; border-radius: 999px; padding: 4px 14px; font-size: .85rem; margin: 3px; }
+.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 18px; margin: 14px 0; font-family: 'Amiri Quran', serif; font-size: 1.35rem; line-height: 2.1; text-align: center; }
+.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 13px; margin: 8px 0; font-family: 'Amiri Quran', serif; font-size: 1.15rem; line-height: 1.9; cursor: pointer; }
+.opt.static { cursor: default; margin-top: 0; }
+.opt:hover:not(:disabled):not(.static) { background: rgba(233,185,73,.18); }
+.opt.correct { background: rgba(46,160,67,.35); border-color: #2ea043; }
+.opt.wrong { background: rgba(201,42,42,.3); border-color: #c92a2a; }
+.opt:disabled { cursor: default; }
+.opt.picked { border-color: #e9b949; border-width: 2px; }
+.wq { display: inline-block; font-family: 'Amiri Quran', serif; font-size: 1.3rem; padding: 2px 7px; margin: 2px; border-radius: 8px; border: 1px solid transparent; color: #f5ead2; background: none; width: auto; line-height: 2; }
+button.wq.pick { border-color: rgba(212,160,32,.35); background: rgba(255,255,255,.05); cursor: pointer; font-weight: 400; }
+button.wq.pick:hover { background: rgba(233,185,73,.18); }
+.wq.bad { background: rgba(201,42,42,.35); border-color: #c92a2a; text-decoration: line-through; }
+.wq.picked { border-color: #e9b949; border-width: 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.3); border-radius: 12px; padding: 10px 6px; margin: 0; color: #f5ead2; font-weight: 400; font-size: .85rem; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tile i { font-style: normal; font-size: 1.3rem; }
+.tile b { font-weight: 600; }
+.tile.active { background: rgba(233,185,73,.22); border-color: #e9b949; }
+.segs { display: flex; gap: 8px; margin-top: 8px; }
+.seg { flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.3); border-radius: 12px; padding: 10px 4px; margin: 0; color: #f5ead2; font-weight: 400; font-size: .9rem; }
+.seg.active { background: rgba(233,185,73,.22); border-color: #e9b949; font-weight: 700; }
+.hzgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 10px; }
+.hz { background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.25); border-radius: 8px; padding: 7px 0; margin: 0; color: #f5ead2; font-weight: 400; font-size: .8rem; }
+.hz.active { background: rgba(233,185,73,.25); border-color: #e9b949; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 9px 6px; text-align: center; border-bottom: 1px solid rgba(212,160,32,.2); font-size: .95rem; }
+th { color: #e9b949; }
+.muted { color: #a08c5a; font-size: .8rem; text-align: center; margin-top: 12px; }
+.status-line { text-align: center; margin: 10px 0; color: #f0d493; }
+.hidden { display: none; }
+.progress { text-align: center; color: #cbb37a; font-size: .85rem; margin-top: 8px; }
+.catlabel { text-align: center; color: #e9b949; font-size: .9rem; margin-top: 6px; }
+.qprompt { text-align: center; color: #f5ead2; font-size: 1.05rem; margin: 12px 0 4px; line-height: 1.8; }
+#qwords { text-align: center; margin: 14px 0; background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 14px; }
+
+</style>
+</head>
+<body>
+<div class="card wide">
+  <h1>⚔️ التحدي القرآني</h1>
+  <p class="sub">شاشة الأستاذ — نفس تحديات تطبيقك، الآن بين الهواتف (نسخة تجريبية على الإنترنت)</p>
+
+  <div id="setup">
+    <h2>التصنيفات</h2>
+    <div class="grid" id="cats"></div>
+    <button type="button" class="link" id="allCats">إلغاء الكل</button>
+
+    <h2>مستوى الصعوبة</h2>
+    <div class="segs" id="diffs">
+      <button type="button" class="seg" data-d="easy">سهل</button>
+      <button type="button" class="seg active" data-d="mid">متوسط</button>
+      <button type="button" class="seg" data-d="hard">صعب</button>
+      <button type="button" class="seg" data-d="prog">متدرج</button>
+    </div>
+
+    <h2>نطاق أسئلة الآيات</h2>
+    <select id="scope">
+      <option value="all">كل المصحف</option>
+      <option value="custom">أحزاب مخصّصة</option>
+    </select>
+    <div id="hzWrap" class="hidden">
+      <div class="hzgrid" id="hzGrid"></div>
+      <div style="text-align:center;margin-top:6px">
+        <button type="button" class="link" id="hzLast5">آخر 5 أحزاب</button>
+        <button type="button" class="link" id="hzLast10">آخر 10</button>
+        <button type="button" class="link" id="hzAll">الكل</button>
+      </div>
+      <p class="muted" id="hzNote"></p>
+    </div>
+
+    <h2>عدد الأسئلة والوقت</h2>
+    <div class="segs" id="counts">
+      <button type="button" class="seg" data-c="5">5</button>
+      <button type="button" class="seg active" data-c="10">10</button>
+      <button type="button" class="seg" data-c="15">15</button>
+      <button type="button" class="seg" data-c="20">20</button>
+    </div>
+    <div class="segs" id="times">
+      <button type="button" class="seg active" data-t="0">بدون مؤقت</button>
+      <button type="button" class="seg" data-t="15">15 ث</button>
+      <button type="button" class="seg" data-t="30">30 ث</button>
+      <button type="button" class="seg" data-t="60">60 ث</button>
+    </div>
+
+    <button id="createBtn">إنشاء غرفة تحدٍّ</button>
+    <p class="muted">نفس تصنيفات «التحدي القرآني» في تطبيقك ونفس النص القرآني الكامل — التلاميذ يجيبون من هواتفهم</p>
+  </div>
+
+  <div id="lobby" class="hidden">
+    <p class="status-line">أعطِ هذا الكود للتلاميذ:</p>
+    <div class="code-big" id="codeBox"></div>
+    <p class="status-line">رابط التلميذ: <span id="stuLink" class="linkish"></span></p>
+    <p class="status-line">المشاركون (<span id="pcount">0</span>):</p>
+    <div id="plist"></div>
+    <button id="startBtn">ابدأ التحدي</button>
+  </div>
+
+  <div id="game" class="hidden">
+    <p class="progress" id="qprog"></p>
+    <p class="catlabel" id="qcat"></p>
+    <p class="qprompt" id="qprompt"></p>
+    <div class="qbox" id="qtext"></div>
+    <div id="qopts"></div>
+    <div id="tally" class="status-line"></div>
+    <div id="revealBox" class="hidden">
+      <div class="qbox" id="correctBox" style="border-color:#2ea043"></div>
+      <p class="muted" id="infoLine"></p>
+      <div id="perPlayer"></div>
+    </div>
+    <button id="revealBtn">أظهر الإجابة</button>
+    <button id="nextBtn" class="hidden">السؤال التالي</button>
+  </div>
+
+  <div id="done" class="hidden">
+    <h1>النتائج النهائية</h1>
+    <p class="muted" id="doneSummary"></p>
+    <table><thead><tr><th>الترتيب</th><th>الطالب</th><th>النقاط</th><th>الصحيحة</th></tr></thead><tbody id="resultsBody"></tbody></table>
+    <h2>النتائج حسب التصنيف</h2>
+    <div id="catTable"></div>
+  </div>
+  <p class="muted" id="conn">…</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+let code = qs.get('code'), token = qs.get('token'), state = null;
+const show = id => { for (const s of ['setup','lobby','game','done']) $(s).classList.toggle('hidden', s !== id); };
+const api = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json());
+const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+
+const CATS = [
+  ['order', '📑', 'ترتيب السور'], ['info', '📊', 'معلومات السور'], ['identify', '🔍', 'تعرّف على الآية'],
+  ['complete', '✍️', 'إكمال الآيات'], ['similar', '🔎', 'المتشابهات'], ['error', '🎯', 'اكتشاف الخطأ'],
+  ['sira', '🕌', 'السيرة النبوية'], ['hadith', '📜', 'الأحاديث النبوية'], ['sunnah', '🌿', 'السنن والآداب'],
+];
+const DIFFNAMES = { easy: 'سهل', mid: 'متوسط', hard: 'صعب', prog: 'متدرج' };
+const selCats = new Set(CATS.map(c => c[0]));
+let selDiff = 'mid', selCount = 10, selTime = 0;
+const selHz = new Set();
+
+function renderCats() {
+  $('cats').innerHTML = CATS.map(([k, ic, name]) =>
+    `<button type="button" class="tile ${selCats.has(k) ? 'active' : ''}" data-k="${k}"><i>${ic}</i><b>${name}</b></button>`).join('');
+  document.querySelectorAll('#cats .tile').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; selCats.has(k) ? selCats.delete(k) : selCats.add(k); renderCats();
+  });
+  $('allCats').textContent = selCats.size === CATS.length ? 'إلغاء الكل' : 'تحديد الكل';
+}
+$('allCats').onclick = () => { selCats.size === CATS.length ? selCats.clear() : CATS.forEach(c => selCats.add(c[0])); renderCats(); };
+
+function segWire(id, attr, fn) {
+  document.querySelectorAll(`#${id} .seg`).forEach(b => b.onclick = () => {
+    document.querySelectorAll(`#${id} .seg`).forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); fn(b.dataset[attr]);
+  });
+}
+segWire('diffs', 'd', v => selDiff = v);
+segWire('counts', 'c', v => selCount = +v);
+segWire('times', 't', v => selTime = +v);
+
+function renderHz() {
+  $('hzGrid').innerHTML = Array.from({ length: 60 }, (_, i) =>
+    `<button type="button" class="hz ${selHz.has(i + 1) ? 'active' : ''}" data-h="${i + 1}">${i + 1}</button>`).join('');
+  document.querySelectorAll('#hzGrid .hz').forEach(b => b.onclick = () => {
+    const h = +b.dataset.h; selHz.has(h) ? selHz.delete(h) : selHz.add(h); renderHz();
+  });
+  $('hzNote').textContent = `المختار: ${selHz.size} حزبًا. تُؤخذ منها أسئلة الآيات (التعرّف، الإكمال، المتشابهات، اكتشاف الخطأ)، أما ترتيب السور والسيرة والأحاديث والآداب فأسئلتها عامة.`;
+}
+$('scope').onchange = () => {
+  const custom = $('scope').value === 'custom';
+  $('hzWrap').classList.toggle('hidden', !custom);
+  if (custom && !selHz.size) { for (let h = 56; h <= 60; h++) selHz.add(h); }
+  renderHz();
+};
+$('hzLast5').onclick = () => { selHz.clear(); for (let h = 56; h <= 60; h++) selHz.add(h); renderHz(); };
+$('hzLast10').onclick = () => { selHz.clear(); for (let h = 51; h <= 60; h++) selHz.add(h); renderHz(); };
+$('hzAll').onclick = () => { for (let h = 1; h <= 60; h++) selHz.add(h); renderHz(); };
+
+$('createBtn').onclick = async () => {
+  if (!selCats.size) { $('allCats').textContent = 'اختر تصنيفًا واحدًا على الأقل'; return; }
+  const r = await api('/api/create', {
+    cats: [...selCats], dm: selDiff, count: selCount, timerSec: selTime,
+    hizbs: $('scope').value === 'custom' ? [...selHz] : [],
+  });
+  if (r.error) return;
+  code = r.code; token = r.teacherToken;
+  history.replaceState(null, '', `teacher.html?code=${code}&token=${token}`);
+  connect();
+};
+
+const shotMode = qs.get('shot');
+function connect() {
+  if (shotMode) { fetch(`/api/state?code=${code}&token=${token}`).then(r => r.json()).then(s => { state = s; render(); }); return; }
+  const es = new EventSource(`/api/events?code=${code}&token=${token}`);
+  es.onmessage = e => { state = JSON.parse(e.data); render(); };
+  es.onerror = () => { $('conn').textContent = 'انقطع الاتصال، إعادة…'; };
+}
+
+function renderQuestion() {
+  const q = state.question;
+  $('qprog').textContent = `السؤال ${state.qIndex + 1} من ${state.total}`;
+  $('qcat').textContent = q.catLabel || '';
+  $('qprompt').textContent = q.prompt;
+  if (q.kind === 'err') {
+    $('qtext').innerHTML = q.words.map(w => `<span class="wq">${esc(w)}</span>`).join(' ');
+    $('qopts').innerHTML = '';
+  } else {
+    $('qtext').textContent = q.text || '';
+    $('qtext').style.display = q.text ? '' : 'none';
+    $('qopts').innerHTML = (q.options || []).map(o => `<div class="opt static">${esc(o)}</div>`).join('');
+  }
+}
+
+function render() {
+  $('conn').textContent = 'متصل';
+  if (state.status === 'lobby') {
+    show('lobby');
+    $('codeBox').textContent = state.code;
+    $('stuLink').textContent = location.origin + '/student.html';
+    $('pcount').textContent = state.players.length;
+    $('plist').innerHTML = state.players.map(p => `<span class="pill">${esc(p.name)}</span>`).join('') || '<p class="muted">لا أحد بعد…</p>';
+    $('startBtn').disabled = state.players.length < 1;
+  } else if (state.status === 'question' || state.status === 'reveal') {
+    show('game');
+    renderQuestion();
+    const answered = state.players.filter(p => p.answered).length;
+    $('tally').textContent = state.status === 'question' ? `أجاب ${answered} من ${state.players.length}` : '';
+    const rev = state.status === 'reveal';
+    $('revealBox').classList.toggle('hidden', !rev);
+    $('revealBtn').classList.toggle('hidden', rev);
+    $('nextBtn').classList.toggle('hidden', !rev);
+    $('nextBtn').textContent = state.qIndex + 1 >= state.total ? 'النتائج النهائية' : 'السؤال التالي';
+    if (rev) {
+      const q = state.question;
+      if (q.kind === 'err') {
+        $('correctBox').textContent = '✅ الصواب: ﴿ ' + q.answer + ' ﴾';
+        $('qtext').innerHTML = q.words.map((w, i) => `<span class="wq ${i === q.bad ? 'bad' : ''}">${esc(w)}</span>`).join(' ');
+      } else {
+        $('correctBox').textContent = '✅ ' + (q.answer !== undefined ? q.answer : q.options[q.correctIndex]);
+        $('qopts').innerHTML = (q.options || []).map((o, i) =>
+          `<div class="opt static ${i === q.correctIndex ? 'correct' : ''}">${esc(o)}</div>`).join('');
+      }
+      $('infoLine').textContent = q.info || '';
+      $('perPlayer').innerHTML = state.players.map(p =>
+        `<span class="pill" style="border-color:${p.lastCorrect ? '#2ea043' : '#c92a2a'}">${p.lastCorrect ? '✓' : '✗'} ${esc(p.name)} (${p.score})${p.lastGain ? ' +' + p.lastGain : ''}</span>`).join('');
+    }
+  } else if (state.status === 'done') {
+    show('done');
+    const s = state.settings;
+    $('doneSummary').textContent = `${state.total} سؤالًا · ${DIFFNAMES[s.dm] || s.dm}${state.timerSec ? ' · ' + state.timerSec + ' ث/سؤال' : ''}`;
+    $('resultsBody').innerHTML = (state.results || []).map((p, i) =>
+      `<tr><td>${i === 0 ? '🏆' : i + 1}</td><td>${esc(p.name)}</td><td>${p.score}</td><td>${p.ok} من ${p.n}</td></tr>`).join('');
+    const names = (state.results || []).map(p => p.name);
+    const catKeys = [...new Set((state.results || []).flatMap(p => Object.keys(p.cats)))];
+    $('catTable').innerHTML = '<table><thead><tr><th>التصنيف</th>' + names.map(n => `<th>${esc(n)}</th>`).join('') + '</tr></thead><tbody>' +
+      catKeys.map(k => `<tr><td>${esc((CATS.find(c => c[0] === k) || [k, '', k])[2])}</td>` +
+        (state.results || []).map(p => `<td>${p.cats[k] || '—'}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+}
+$('startBtn').onclick = () => api('/api/start', { code, teacherToken: token });
+$('revealBtn').onclick = () => api('/api/reveal', { code, teacherToken: token });
+$('nextBtn').onclick = () => api('/api/next', { code, teacherToken: token });
+
+renderCats(); renderHz();
+if (code && token) connect();
+
+</script>
+</body>
+</html>
