@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحدي القرآني - الطالب</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  background: linear-gradient(160deg, #1a1207 0%, #2b1d08 50%, #1a1207 100%);
+  color: #f5ead2; min-height: 100vh; direction: rtl; padding: 16px;
+}
+.card { max-width: 480px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.35); border-radius: 18px; padding: 22px; }
+.card.wide { max-width: 640px; }
+h1 { font-size: 1.35rem; color: #e9b949; text-align: center; margin-bottom: 6px; }
+h2 { font-size: .95rem; color: #e9b949; margin: 18px 0 8px; }
+.sub { text-align: center; color: #cbb37a; font-size: .85rem; margin-bottom: 18px; }
+label { display: block; font-size: .85rem; color: #cbb37a; margin: 12px 0 4px; }
+input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(212,160,32,.4); background: rgba(0,0,0,.35); color: #f5ead2; font-size: 1.05rem; font-family: inherit; text-align: center; }
+button { width: 100%; padding: 13px; margin-top: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg,#e9b949,#c98f1b); color: #241a05; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+button:disabled { opacity: .4; }
+button.link { width: auto; display: inline-block; background: none; color: #e9b949; padding: 4px 10px; margin: 6px 2px 0; font-size: .85rem; font-weight: 400; text-decoration: underline; }
+.linkish { color: #e9b949; font-size: .8rem; direction: ltr; display: inline-block; }
+.code-big { font-size: 3rem; font-weight: 700; letter-spacing: .35em; text-align: center; color: #e9b949; background: rgba(0,0,0,.4); border: 2px dashed rgba(212,160,32,.55); border-radius: 16px; padding: 14px 10px 14px 24px; margin: 12px 0; }
+.pill { display: inline-block; background: rgba(233,185,73,.15); border: 1px solid rgba(212,160,32,.4); color: #f0d493; border-radius: 999px; padding: 4px 14px; font-size: .85rem; margin: 3px; }
+.qbox { background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 18px; margin: 14px 0; font-family: 'Amiri Quran', serif; font-size: 1.35rem; line-height: 2.1; text-align: center; }
+.opt { display: block; width: 100%; text-align: center; background: rgba(255,255,255,.06); border: 1px solid rgba(212,160,32,.3); color: #f5ead2; border-radius: 12px; padding: 13px; margin: 8px 0; font-family: 'Amiri Quran', serif; font-size: 1.15rem; line-height: 1.9; cursor: pointer; }
+.opt.static { cursor: default; margin-top: 0; }
+.opt:hover:not(:disabled):not(.static) { background: rgba(233,185,73,.18); }
+.opt.correct { background: rgba(46,160,67,.35); border-color: #2ea043; }
+.opt.wrong { background: rgba(201,42,42,.3); border-color: #c92a2a; }
+.opt:disabled { cursor: default; }
+.opt.picked { border-color: #e9b949; border-width: 2px; }
+.wq { display: inline-block; font-family: 'Amiri Quran', serif; font-size: 1.3rem; padding: 2px 7px; margin: 2px; border-radius: 8px; border: 1px solid transparent; color: #f5ead2; background: none; width: auto; line-height: 2; }
+button.wq.pick { border-color: rgba(212,160,32,.35); background: rgba(255,255,255,.05); cursor: pointer; font-weight: 400; }
+button.wq.pick:hover { background: rgba(233,185,73,.18); }
+.wq.bad { background: rgba(201,42,42,.35); border-color: #c92a2a; text-decoration: line-through; }
+.wq.picked { border-color: #e9b949; border-width: 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.3); border-radius: 12px; padding: 10px 6px; margin: 0; color: #f5ead2; font-weight: 400; font-size: .85rem; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tile i { font-style: normal; font-size: 1.3rem; }
+.tile b { font-weight: 600; }
+.tile.active { background: rgba(233,185,73,.22); border-color: #e9b949; }
+.segs { display: flex; gap: 8px; margin-top: 8px; }
+.seg { flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.3); border-radius: 12px; padding: 10px 4px; margin: 0; color: #f5ead2; font-weight: 400; font-size: .9rem; }
+.seg.active { background: rgba(233,185,73,.22); border-color: #e9b949; font-weight: 700; }
+.hzgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 10px; }
+.hz { background: rgba(255,255,255,.05); border: 1px solid rgba(212,160,32,.25); border-radius: 8px; padding: 7px 0; margin: 0; color: #f5ead2; font-weight: 400; font-size: .8rem; }
+.hz.active { background: rgba(233,185,73,.25); border-color: #e9b949; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 9px 6px; text-align: center; border-bottom: 1px solid rgba(212,160,32,.2); font-size: .95rem; }
+th { color: #e9b949; }
+.muted { color: #a08c5a; font-size: .8rem; text-align: center; margin-top: 12px; }
+.status-line { text-align: center; margin: 10px 0; color: #f0d493; }
+.hidden { display: none; }
+.progress { text-align: center; color: #cbb37a; font-size: .85rem; margin-top: 8px; }
+.catlabel { text-align: center; color: #e9b949; font-size: .9rem; margin-top: 6px; }
+.qprompt { text-align: center; color: #f5ead2; font-size: 1.05rem; margin: 12px 0 4px; line-height: 1.8; }
+#qwords { text-align: center; margin: 14px 0; background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 14px; }
+
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>⚔️ التحدي القرآني</h1>
+  <p class="sub">شاشة الطالب (نسخة تجريبية على الإنترنت)</p>
+
+  <div id="join">
+    <label>كود الغرفة (٤ أرقام)</label>
+    <input id="code" inputmode="numeric" maxlength="4" placeholder="مثال: 4821">
+    <label>اسمك أو لقبك</label>
+    <input id="name" maxlength="20" placeholder="مثال: أمين">
+    <p id="jerr" class="status-line hidden" style="color:#ff8a8a"></p>
+    <button id="joinBtn">دخول</button>
+    <p class="muted">لا حساب ولا بريد — الاسم يظهر للأستاذ فقط أثناء التحدي</p>
+  </div>
+
+  <div id="wait" class="hidden">
+    <p class="status-line">✅ دخلت الغرفة <b id="mycode"></b></p>
+    <p class="status-line">انتظر الأستاذ يبدأ التحدي…</p>
+    <div id="plist"></div>
+  </div>
+
+  <div id="play" class="hidden">
+    <p class="progress" id="qprog"></p>
+    <p class="catlabel" id="qcat"></p>
+    <p class="qprompt" id="qprompt"></p>
+    <div class="qbox" id="qtext"></div>
+    <div id="qopts"></div>
+    <div id="qwords"></div>
+    <p class="status-line hidden" id="waitOthers">سجّلنا إجابتك، انتظر الأستاذ…</p>
+  </div>
+
+  <div id="feedback" class="hidden">
+    <p class="status-line" id="fbline"></p>
+    <div class="qbox" id="fbox"></div>
+    <p class="muted" id="finfo"></p>
+  </div>
+
+  <div id="done" class="hidden">
+    <h1>انتهى التحدي</h1>
+    <p class="status-line" id="myscore"></p>
+    <div id="mycats"></div>
+  </div>
+  <p class="muted" id="conn">…</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const shotMode = new URLSearchParams(location.search).get('shot');
+let code, token, state = null, busy = false;
+const show = id => { for (const s of ['join','wait','play','feedback','done']) $(s).classList.toggle('hidden', s !== id); };
+const api = (p, b) => fetch(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(r => r.json());
+const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+const CATNAMES = { order: 'ترتيب السور', info: 'معلومات السور', identify: 'تعرّف على الآية', complete: 'إكمال الآيات', similar: 'المتشابهات', error: 'اكتشاف الخطأ', sira: 'السيرة النبوية', hadith: 'الأحاديث النبوية', sunnah: 'السنن والآداب' };
+
+function saveSession() { try { localStorage.setItem('quran_online_session', JSON.stringify({ code, token })); } catch (e) {} }
+function loadSession() { try { return JSON.parse(localStorage.getItem('quran_online_session') || 'null'); } catch (e) { return null; } }
+function clearSession() { try { localStorage.removeItem('quran_online_session'); } catch (e) {} }
+
+$('joinBtn').onclick = async () => {
+  const r = await api('/api/join', { code: $('code').value.trim(), name: $('name').value.trim() });
+  if (r.error) {
+    $('jerr').textContent = r.error === 'room_not_found' ? 'الكود غير صحيح' : r.error === 'already_started' ? 'التحدي بدأ، تأخرت' : r.error === 'too_many_tries' ? 'محاولات كثيرة، انتظر قليلًا' : r.error === 'full' ? 'الغرفة ممتلئة' : 'اكتب اسمك';
+    $('jerr').classList.remove('hidden'); return;
+  }
+  $('jerr').classList.add('hidden');
+  code = r.code; token = r.token; saveSession(); connect();
+};
+
+async function tryResume() {
+  const s = loadSession();
+  if (!s) return false;
+  const r = await api('/api/resume', s);
+  if (r.error) { clearSession(); return false; }
+  code = s.code; token = s.token; return true;
+}
+
+function connect() {
+  if (shotMode) { fetch(`/api/state?code=${code}&token=${token}`).then(r => r.json()).then(ns => { state = ns; render(); }); return; }
+  const es = new EventSource(`/api/events?code=${code}&token=${token}`);
+  es.onmessage = e => { state = JSON.parse(e.data); render(); };
+  es.onerror = () => { $('conn').textContent = 'انقطع الاتصال، إعادة…'; };
+}
+
+async function answer(payload) {
+  if (busy) return; busy = true;
+  const r = await api('/api/answer', Object.assign({ code, token }, payload));
+  busy = false;
+  if (r.error) { $('waitOthers').textContent = 'حاول مرة أخرى'; $('waitOthers').classList.remove('hidden'); render(); return; }
+  render();
+}
+
+function renderMcq(q) {
+  $('qtext').textContent = q.text || '';
+  $('qtext').style.display = q.text ? '' : 'none';
+  $('qwords').innerHTML = '';
+  const done = state.me && state.me.answered;
+  $('qopts').innerHTML = '';
+  (q.options || []).forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o; b.disabled = done;
+    b.onclick = () => { b.classList.add('picked'); answer({ choice: i }); };
+    $('qopts').appendChild(b);
+  });
+}
+
+function renderErr(q) {
+  $('qtext').style.display = 'none';
+  $('qopts').innerHTML = '';
+  const step = state.me ? state.me.errStep : 'locate';
+  if (step === 'fix' && state.errFixOptions) {
+    // الخطوة الثانية: اختر التصحيح
+    $('qwords').innerHTML = q.words.map(w => `<span class="wq">${esc(w)}</span>`).join(' ');
+    state.errFixOptions.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt'; b.textContent = o;
+      b.onclick = () => { b.classList.add('picked'); answer({ fix: i }); };
+      $('qopts').appendChild(b);
+    });
+  } else {
+    // الخطوة الأولى: حدّد الكلمة الخاطئة
+    $('qwords').innerHTML = '';
+    q.words.forEach((w, i) => {
+      const b = document.createElement('button');
+      b.className = 'wq pick'; b.textContent = w; b.disabled = step === 'done';
+      b.onclick = () => { b.classList.add('picked'); answer({ word: i }); };
+      $('qwords').appendChild(b);
+    });
+  }
+}
+
+function render() {
+  $('conn').textContent = 'متصل';
+  const me = state.me;
+  if (state.status === 'lobby') {
+    show('wait');
+    $('mycode').textContent = state.code;
+    $('plist').innerHTML = (state.playerNames || []).map(n => `<span class="pill">${esc(n)}</span>`).join('');
+  } else if (state.status === 'question') {
+    show('play');
+    const q = state.question;
+    $('qprog').textContent = `السؤال ${state.qIndex + 1} من ${state.total}`;
+    $('qcat').textContent = q.catLabel || '';
+    $('qprompt').textContent = q.prompt;
+    if (q.kind === 'err') renderErr(q); else renderMcq(q);
+    const waiting = me && me.answered;
+    $('waitOthers').classList.toggle('hidden', !waiting);
+    if (waiting) $('waitOthers').textContent = 'سجّلنا إجابتك، انتظر الأستاذ…';
+  } else if (state.status === 'reveal') {
+    show('feedback');
+    const q = state.question;
+    const answeredQ = me && me.answered === true;
+    const iAmRight = me && me.lastCorrect === true;
+    $('fbline').textContent = !answeredQ ? 'لم تجب على هذا السؤال' : iAmRight ? `✓ إجابة صحيحة! +${me.lastGain || 10}` : '✗ إجابة خاطئة';
+    $('fbline').style.color = !answeredQ ? '#cbb37a' : iAmRight ? '#7bd88f' : '#ff8a8a';
+    $('fbox').textContent = q.kind === 'err' ? '✅ الصواب: ﴿ ' + q.answer + ' ﴾' : '✅ الصواب: ' + (q.answer !== undefined ? q.answer : q.options[q.correctIndex]);
+    $('finfo').textContent = q.info || '';
+  } else if (state.status === 'done') {
+    show('done');
+    $('myscore').textContent = `نتيجتك: ${me ? me.score : 0} نقطة (${me ? me.ok : 0} صحيحة من ${me ? me.n : 0}) — ترتيبك ${me && me.rank ? me.rank : '-'} من ${state.playerCount}`;
+    $('mycats').innerHTML = me && me.cats ? Object.entries(me.cats).map(([k, v]) =>
+      `<span class="pill">${esc(CATNAMES[k] || k)}: ${v}</span>`).join('') : '';
+  }
+}
+
+(async () => {
+  const dq = new URLSearchParams(location.search);
+  if (dq.get('code') && dq.get('ptoken')) { code = dq.get('code'); token = dq.get('ptoken'); connect(); return; }
+  if (dq.get('code') && dq.get('name')) { $('code').value = dq.get('code'); $('name').value = dq.get('name'); $('joinBtn').click(); return; }
+  if (await tryResume()) connect();
+})();
+
+</script>
+</body>
+</html>
