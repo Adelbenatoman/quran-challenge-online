@@ -59,6 +59,8 @@ th { color: #e9b949; }
 .qprompt { text-align: center; color: #f5ead2; font-size: 1.05rem; margin: 12px 0 4px; line-height: 1.8; }
 #qwords { text-align: center; margin: 14px 0; background: rgba(0,0,0,.35); border: 1px solid rgba(212,160,32,.3); border-radius: 14px; padding: 14px; }
 
+button.danger { background: #2a1515; border: 1px solid #c92a2a; color: #ff8a8a; }
+button.plain { background: #20241f; border: 1px solid rgba(212,160,32,.4); color: #e9d9a6; }
 </style>
 </head>
 <body>
@@ -119,6 +121,7 @@ th { color: #e9b949; }
     <p class="status-line">المشاركون (<span id="pcount">0</span>):</p>
     <div id="plist"></div>
     <button id="startBtn">ابدأ التحدي</button>
+    <button id="cancelBtn" class="danger">إلغاء الغرفة</button>
   </div>
 
   <div id="game" class="hidden">
@@ -135,6 +138,7 @@ th { color: #e9b949; }
     </div>
     <button id="revealBtn">أظهر الإجابة</button>
     <button id="nextBtn" class="hidden">السؤال التالي</button>
+    <button id="endBtn" class="danger">إنهاء التحدي</button>
   </div>
 
   <div id="done" class="hidden">
@@ -143,6 +147,7 @@ th { color: #e9b949; }
     <table><thead><tr><th>الترتيب</th><th>الطالب</th><th>النقاط</th><th>الصحيحة</th></tr></thead><tbody id="resultsBody"></tbody></table>
     <h2>النتائج حسب التصنيف</h2>
     <div id="catTable"></div>
+    <button id="newRoomBtn">غرفة تحدٍّ جديدة</button>
   </div>
   <p class="muted" id="conn">…</p>
 </div>
@@ -215,9 +220,11 @@ $('createBtn').onclick = async () => {
 };
 
 const shotMode = qs.get('shot');
+let es = null;
 function connect() {
   if (shotMode) { fetch(`/api/state?code=${code}&token=${token}`).then(r => r.json()).then(s => { state = s; render(); }); return; }
-  const es = new EventSource(`/api/events?code=${code}&token=${token}`);
+  if (es) { es.close(); es = null; }
+  es = new EventSource(`/api/events?code=${code}&token=${token}`);
   es.onmessage = e => { state = JSON.parse(e.data); render(); };
   es.onerror = () => { $('conn').textContent = 'انقطع الاتصال، إعادة…'; };
 }
@@ -286,6 +293,10 @@ function render() {
 $('startBtn').onclick = () => api('/api/start', { code, teacherToken: token });
 $('revealBtn').onclick = () => api('/api/reveal', { code, teacherToken: token });
 $('nextBtn').onclick = () => api('/api/next', { code, teacherToken: token });
+const endRoom = () => { if (!confirm('إنهاء التحدي الحالي؟ تُعرض النتائج الحالية كنهائية.')) return; api('/api/end', { code, teacherToken: token }); };
+$('cancelBtn').onclick = endRoom;
+$('endBtn').onclick = endRoom;
+$('newRoomBtn').onclick = () => { code = null; token = null; state = null; if (es) { es.close(); es = null; } history.replaceState(null, '', 'teacher.html'); show('setup'); };
 
 renderCats(); renderHz();
 if (code && token) connect();

@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const { makeQuestions, DCATS, DIFF } = require('./engine');
 
 const PORT = process.env.PORT || 8317;
-const VERSION = 'v3';
+const VERSION = 'v4';
 const ROOM_IDLE_MS = 2 * 60 * 60 * 1000;   // تنتهي الغرفة بعد ساعتين بلا نشاط
 const MAX_ROOMS = 200;
 const JOIN_FAIL_LIMIT = 8, JOIN_FAIL_WINDOW_MS = 10 * 60 * 1000;
@@ -250,7 +250,7 @@ const server = http.createServer(async (req, res) => {
     touch(room);
 
     // أوامر الأستاذ
-    if (action === 'start' || action === 'reveal' || action === 'next') {
+    if (action === 'start' || action === 'reveal' || action === 'next' || action === 'end') {
       if (b.teacherToken !== room.teacherToken) return json({ error: 'forbidden' }, 403);
       if (action === 'start') {
         if (room.status !== 'lobby') return json({ error: 'already_started' }, 409);
@@ -266,6 +266,10 @@ const server = http.createServer(async (req, res) => {
         clearQTimer(room); room.status = 'reveal'; push(room);
         return json({ ok: true });
       }
+      if (action === 'end') {
+        clearQTimer(room); room.status = 'done'; push(room);
+        return json({ ok: true });
+      }
       if (action === 'next') {
         if (room.status !== 'reveal') return json({ error: 'not_revealed' }, 409);
         room.qIndex++;
@@ -274,6 +278,14 @@ const server = http.createServer(async (req, res) => {
         push(room);
         return json({ ok: true, status: room.status });
       }
+    }
+
+    // خروج تلميذ من التحدي
+    if (action === 'leave') {
+      const p = [...room.players.values()].find(p => p.token === b.token);
+      if (!p) return json({ error: 'forbidden' }, 403);
+      room.players.delete(p.id); push(room);
+      return json({ ok: true });
     }
 
     // إجابة تلميذ
