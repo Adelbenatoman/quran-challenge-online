@@ -269,6 +269,7 @@ function renderQuestion() {
   $('qcat').textContent = q.catLabel || '';
   $('qprompt').textContent = q.prompt;
   if (q.kind === 'err') {
+    $('qtext').style.display = '';
     $('qtext').innerHTML = q.words.map(w => `<span class="wq">${esc(w)}</span>`).join(' ');
     $('qopts').innerHTML = '';
   } else {
